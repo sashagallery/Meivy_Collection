@@ -1,0 +1,28 @@
+import './bootstrap';
+import '../css/app.css';
+
+import { createRoot } from 'react-dom/client';
+import { createInertiaApp } from '@inertiajs/react';
+import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
+
+const appName = 'Meivy Collection - Lookbook Gallery';
+
+createInertiaApp({
+    title: (title) => `${title} - ${appName}`,
+    resolve: (name) =>
+        resolvePageComponent(
+            `./Pages/${name}.jsx`,
+            import.meta.glob('./Pages/**/*.jsx')
+        ),
+    setup({ el, App, props }) {
+        const root = createRoot(el);
+        
+        // Make route helper available globally
+        window.route = route;
+        
+        root.render(<App {...props} />);
+    },
+    progress: {
+        color: '#FFB6C1',
+    },
+});
